@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020617; /* slate-950 */
+  --foreground: #f1f5f9; /* slate-100 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Scope MUI styles so they don't bleed into Tailwind layout */
+.jsonforms-wrapper .MuiFormControl-root {
+  width: 100%;
+}
+
+.jsonforms-wrapper .MuiInputBase-root {
+  background: rgb(15 23 42 / 0.6);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(51 65 85); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(71 85 105); }
